@@ -5,6 +5,17 @@ import "./styles.css";
 const names = {
   request_field_required: "New required request field",
   operation_removed: "Operation removed",
+  security_tightened: "Login requirement tightened",
+  parameter_required: "New required parameter",
+  request_body_required: "Request body now required",
+  request_enum_narrowed: "Allowed request values reduced",
+  request_limit_tightened: "Request limit tightened",
+  request_pattern_changed: "Request pattern changed",
+  request_media_type_removed: "Request content type removed",
+  success_response_removed: "Success response removed",
+  response_media_type_removed: "Response content type removed",
+  response_field_optional: "Response field may be missing",
+  response_enum_widened: "New response values possible",
   response_field_removed: "Response field removed",
   request_type_changed: "Request type changed",
   response_type_changed: "Response type changed",
@@ -57,7 +68,7 @@ function Finding({ finding, ai, busy, onSuggest, suggestions, error }) {
   const field = finding.field.join(".");
   return (
     <article className="finding">
-      <div className="row"><code>{finding.operation}</code><span className="priority">High priority</span></div>
+      <div className="row"><code>{finding.operation}</code><span className={"priority " + finding.priority}>{finding.priority === "high" ? "High" : "Medium"} priority</span></div>
       <h3>{names[finding.rule] || finding.rule}{field && <span> · {field}</span>}</h3>
       <p className="location">{finding.location}</p>
       <p>{finding.impact}</p>
@@ -185,7 +196,7 @@ function App() {
           {result && <button className="secondary" type="button" onClick={download}>Download JSON ↓</button>}</div>
         {!result ? <p className="placeholder">Compare two specs to review findings and source evidence.</p> : <>
           <p role="status" className="summary">
-            {result.report.summary.high} high-priority {result.report.summary.high === 1 ? "finding" : "findings"}.
+            {result.report.summary.total} {result.report.summary.total === 1 ? "finding" : "findings"}: {result.report.summary.high} high priority, {result.report.summary.medium} medium priority.
             {!result.report.findings.length && " The comparison found no changes covered by the current rules."}
           </p>
           {result.report.warnings.length > 0 && <details className="warning"><summary>Some schema sections were skipped</summary>
