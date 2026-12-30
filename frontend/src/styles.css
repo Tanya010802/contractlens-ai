@@ -37,6 +37,7 @@ button:disabled { opacity: .62; cursor: wait; }
 code, pre { overflow-wrap: anywhere; white-space: pre-wrap; }
 .finding code { color: #23573f; }
 .priority, .category { padding: 4px 8px; border-radius: 20px; color: #7d351b; background: #faebdc; font-size: .75rem; font-weight: 700; }
+.priority.medium { color: #345147; background: #e3ebe3; }
 .error { color: #8c2d21; }
 details { margin: 12px 0; }
 summary { cursor: pointer; font-weight: 650; }

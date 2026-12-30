@@ -28,7 +28,7 @@ class ComparisonTests(unittest.TestCase):
     def test_sample_finds_mandatory_phone_with_source_evidence(self):
         before, after = example("before"), example("after")
         report = compare(before, after)
-        self.assertEqual(report["summary"], {"total": 1, "high": 1})
+        self.assertEqual(report["summary"], {"total": 1, "high": 1, "medium": 0})
         finding, = report["findings"]
         self.assertEqual(finding["operation"], "POST /users")
         self.assertEqual(finding["field"], ["phoneNumber"])
